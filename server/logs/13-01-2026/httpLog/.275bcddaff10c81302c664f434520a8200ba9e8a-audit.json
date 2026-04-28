@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\My_Projects\\Full_Stack_POS\\server\\logs\\13-01-2026\\httpLog\\.275bcddaff10c81302c664f434520a8200ba9e8a-audit.json",
+    "files": [
+        {
+            "date": 1768278281894,
+            "name": "C:\\My_Projects\\Full_Stack_POS\\server\\logs\\13-01-2026\\httpLog\\http.log-2026-01-13.log",
+            "hash": "0f16830027e7d7635897da9293c6db30904f48ab2d53f963bc9ed674d7e87d4d"
+        },
+        {
+            "date": 1768549653092,
+            "name": "C:\\My_Projects\\Full_Stack_POS\\server\\logs\\13-01-2026\\httpLog\\http.log-2026-01-16.log",
+            "hash": "e34b57f9f3d1950b3f282e58ae1176e22cde76f0be6cc1b360fd8ddb8331c978"
+        }
+    ],
+    "hashType": "sha256"
+}

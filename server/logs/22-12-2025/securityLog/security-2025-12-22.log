@@ -1,0 +1,2 @@
+2025-12-22 11:09:45 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Invalid Password 
+2025-12-22 11:09:50 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Required Field!  >>>{"cName":"Category Name Required!"}<<<

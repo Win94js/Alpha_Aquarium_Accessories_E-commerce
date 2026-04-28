@@ -1,0 +1,52 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "c8 mocha \"test/**/*.js\" --exit",
+    "coverage": "nyc npm run test",
+    "seed": "node scripts/seed.js"
+  },
+  "c8": {
+    "all": true,
+    "src": ".",
+    "include": [
+      "controller/**/*.js"
+    ],
+    "exclude": [
+      "test/**",
+      "node_modules/**"
+    ],
+    "reporter": ["text", "html"]
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.19",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.30.1",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.1",
+    "nodemon": "^3.1.11",
+    "pm2": "^6.0.14",
+    "redis": "^5.10.0",
+    "uuid": "^14.0.0",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "c8": "^11.0.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.3.0",
+    "nyc": "^14.1.1",
+    "sinon": "^21.1.2",
+    "sinon-chai": "^4.0.1"
+  }
+}

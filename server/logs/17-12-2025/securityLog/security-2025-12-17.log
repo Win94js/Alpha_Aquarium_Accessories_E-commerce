@@ -1,0 +1,22 @@
+2025-12-17 15:41:56 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:43:03 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:43:23 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:47:39 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:49:17 : info : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user
+2025-12-17 15:51:28 : info : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user
+2025-12-17 15:51:47 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:53:02 : warn : [UID: 6937c1681fec651b1fe763c9] [ACTION: Login 0] [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 15:54:38 : warn : [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error Cannot set headers after they are sent to the client
+2025-12-17 15:55:03 : warn : Login user error Cannot set headers after they are sent to the client
+2025-12-17 15:56:22 : warn : Login user error Cannot set headers after they are sent to the client
+2025-12-17 15:57:10 : warn : Login user error
+2025-12-17 15:57:48 : warn : Login user error
+2025-12-17 15:58:38 : warn : [UIP: ::1] Login user error
+2025-12-17 15:59:09 : warn : [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 16:41:53 : warn : [UA: PostmanRuntime/7.49.1] [UIP: ::1] Login user error
+2025-12-17 16:45:27 : error : [Status Code: 500] [UA: PostmanRuntime/7.49.1] [UIP: ::1] API Error err.statusCode is not a function
+TypeError: err.statusCode is not a function
+    at singInAdmin (file:///C:/My_Projects/Full_Stack_POS/server/controller/auth.js:204:13)
+2025-12-17 16:46:16 : error : [Status Code: 400] [UA: PostmanRuntime/7.49.1] [UIP: ::1] API Error Invalid Password
+Error: Invalid Password
+    at singInAdmin (file:///C:/My_Projects/Full_Stack_POS/server/controller/auth.js:203:19)

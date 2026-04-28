@@ -1,0 +1,19 @@
+2026-01-16 14:21:31 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:24:05 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-16 14:25:57 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:31:35 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:33:08 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:33:44 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cannot destructure property 'email' of 'req.body' as it is undefined. 
+2026-01-16 14:33:58 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:34:49 : error : [Status Code: 500] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Illegal arguments: string, undefined 
+2026-01-16 14:37:32 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:10:22 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:13:35 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:14:02 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:14:14 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-16 15:15:39 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:25:09 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Validation errors  >>>{"email":"Please fill email."}<<<
+2026-01-16 15:25:23 : info : [UID: 695362c34da95a519d5c9553] [ACTION: Login 4] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:28:04 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:31:39 : info : [UID: 6969fdc9d4cfdfca612674a6] [ACTION: Login 2] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-16 15:59:05 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 

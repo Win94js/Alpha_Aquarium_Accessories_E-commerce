@@ -1,0 +1,18 @@
+2026-01-11 17:10:50 : error : [Status Code: 500] [UID: 695365dd8a71ad355af52e84] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur error is not defined 
+2026-01-11 17:30:52 : info : [UID: 695365dd8a71ad355af52e84] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-11 17:40:18 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected token ']', ..."9d5c9549",]
+
+    
+"... is not valid JSON 
+2026-01-11 18:18:29 : info : [UID: 6953624c4da95a519d5c953e] [ACTION: Login 0] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Login user 
+2026-01-11 18:26:50 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:27:03 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:27:21 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:27:57 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:38:46 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:38:59 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:39:48 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:40:56 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:43:51 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:45:28 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 
+2026-01-11 18:45:35 : error : [Status Code: 400] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Unexpected end of JSON input 

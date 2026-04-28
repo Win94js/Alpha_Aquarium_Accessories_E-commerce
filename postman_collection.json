@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "Alpha Aquarium API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5030"},
+    {"key": "adminEmail", "value": "admin1@example.com"},
+    {"key": "adminPassword", "value": "Admin12345"},
+    {"key": "categoryId", "value": "CATEGORY_ID"},
+    {"key": "productId", "value": "PRODUCT_ID"},
+    {"key": "cartItemId", "value": "CART_ITEM_ID"},
+    {"key": "orderId", "value": "ORDER_ID"},
+    {"key": "feedbackId", "value": "FEEDBACK_ID"},
+    {"key": "userId", "value": "USER_ID"}
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Admin Signup",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/signup/admin", "host": ["{{baseUrl}}"], "path": ["api","v1","account","signup","admin"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Admin One\",\n  \"email\":\"{{adminEmail}}\",\n  \"password\":\"{{adminPassword}}\",\n  \"cPassword\":\"{{adminPassword}}\",\n  \"userRole\":0\n}"
+            }
+          }
+        },
+        {
+          "name": "Sign In",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/signin", "host": ["{{baseUrl}}"], "path": ["api","v1","account","signin"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\":\"{{adminEmail}}\",\n  \"password\":\"{{adminPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "url": {"raw": "{{baseUrl}}/api/v1/account/refresh", "host": ["{{baseUrl}}"], "path": ["api","v1","account","refresh"]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/account/logout", "host": ["{{baseUrl}}"], "path": ["api","v1","account","logout"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/signup/user", "host": ["{{baseUrl}}"], "path": ["api","v1","account","signup","user"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Staff One\",\n  \"email\":\"staff1@example.com\",\n  \"password\":\"Staff12345\",\n  \"cPassword\":\"Staff12345\",\n  \"userRole\":2\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/account/users", "host": ["{{baseUrl}}"], "path": ["api","v1","account","users"]}
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/user/update-profile/", "host": ["{{baseUrl}}"], "path": ["api","v1","account","user","update-profile",""]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Admin Updated\",\n  \"phoneNumber\":\"0912345678\",\n  \"address\":{\"city\":\"Yangon\",\"township\":\"Latha\",\"zipCode\":\"11111\",\"street\":\"Bo Aung Kyaw\"}\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/updatePermission/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","account","updatePermission","{{userId}}"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"addPermissions\":[\"create_product\",\"edit_product\"],\n  \"removePermissions\":[]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Users",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/delete", "host": ["{{baseUrl}}"], "path": ["api","v1","account","delete"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deleteUserIds\":[\"{{userId}}\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Deleted Users",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/account/deleted-user", "host": ["{{baseUrl}}"], "path": ["api","v1","account","deleted-user"]}
+          }
+        },
+        {
+          "name": "Restore Users",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/account/trash-user", "host": ["{{baseUrl}}"], "path": ["api","v1","account","trash-user"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetUserIds\":[\"{{userId}}\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/category/create/category", "host": ["{{baseUrl}}"], "path": ["api","v1","category","create","category"]},
+            "body": {"mode": "raw", "raw": "{\n  \"cName\":\"Filters\"\n}"}
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/category/update/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","category","update","category","{{categoryId}}"]},
+            "body": {"mode": "raw", "raw": "{\n  \"cName\":\"Filter Media\",\n  \"cStatus\":\"active\"\n}"}
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/category/all?search=filter&page=1&limit=20&sort=cName", "host": ["{{baseUrl}}"], "path": ["api","v1","category","all"], "query": [
+              {"key": "search", "value": "filter"},
+              {"key": "page", "value": "1"},
+              {"key": "limit", "value": "20"},
+              {"key": "sort", "value": "cName"}
+            ]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/product", "host": ["{{baseUrl}}"], "path": ["api","v1","product"]},
+            "body": {"mode": "raw", "raw": "{\n  \"pName\":\"Canister Filter\",\n  \"pCategory\":\"{{categoryId}}\",\n  \"pQuantity\":10,\n  \"pSalePrice\":120000,\n  \"pOrgPrice\":140000,\n  \"pDisPrice\":110000,\n  \"pDescription\":\"High flow filter\",\n  \"pImg\":[\"filter1.png\"]\n}"}
+          }
+        },
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/product?search=filter&page=1&limit=12&sort=-createdAt", "host": ["{{baseUrl}}"], "path": ["api","v1","product"], "query": [
+              {"key": "search", "value": "filter"},
+              {"key": "page", "value": "1"},
+              {"key": "limit", "value": "12"},
+              {"key": "sort", "value": "-createdAt"}
+            ]}
+          }
+        },
+        {
+          "name": "Get Product By Id",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/product/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","product","{{productId}}"]}
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/product/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","product","{{productId}}"]},
+            "body": {"mode": "raw", "raw": "{\n  \"pQuantity\":8,\n  \"pStatus\":true\n}"}
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/product/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","product","{{productId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/cart", "host": ["{{baseUrl}}"], "path": ["api","v1","cart"]}
+          }
+        },
+        {
+          "name": "Add Cart Item",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/cart/items", "host": ["{{baseUrl}}"], "path": ["api","v1","cart","items"]},
+            "body": {"mode": "raw", "raw": "{\n  \"productId\":\"{{productId}}\",\n  \"quantity\":2\n}"}
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/cart/items/{{cartItemId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","cart","items","{{cartItemId}}"]},
+            "body": {"mode": "raw", "raw": "{\n  \"quantity\":3\n}"}
+          }
+        },
+        {
+          "name": "Remove Cart Item",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/cart/items/{{cartItemId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","cart","items","{{cartItemId}}"]}
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/cart/clear", "host": ["{{baseUrl}}"], "path": ["api","v1","cart","clear"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "item": [
+        {
+          "name": "Get Wishlist",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/wishlist", "host": ["{{baseUrl}}"], "path": ["api","v1","wishlist"]}
+          }
+        },
+        {
+          "name": "Add Wishlist Item",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/wishlist", "host": ["{{baseUrl}}"], "path": ["api","v1","wishlist"]},
+            "body": {"mode": "raw", "raw": "{\n  \"productId\":\"{{productId}}\"\n}"}
+          }
+        },
+        {
+          "name": "Remove Wishlist Item",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/wishlist/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","wishlist","{{productId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "url": {"raw": "{{baseUrl}}/api/v1/orders", "host": ["{{baseUrl}}"], "path": ["api","v1","orders"]}
+          }
+        },
+        {
+          "name": "Get Orders",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/orders", "host": ["{{baseUrl}}"], "path": ["api","v1","orders"]}
+          }
+        },
+        {
+          "name": "Get Order By Id",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/orders/{{orderId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","orders","{{orderId}}"]}
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/orders/{{orderId}}/status", "host": ["{{baseUrl}}"], "path": ["api","v1","orders","{{orderId}}","status"]},
+            "body": {"mode": "raw", "raw": "{\n  \"status\":\"shipped\"\n}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Create Feedback",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/feedback", "host": ["{{baseUrl}}"], "path": ["api","v1","feedback"]},
+            "body": {"mode": "raw", "raw": "{\n  \"title\":\"Great filter\",\n  \"description\":\"Runs quietly and keeps water clear\",\n  \"productId\":\"{{productId}}\"\n}"}
+          }
+        },
+        {
+          "name": "Get Feedback",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/feedback", "host": ["{{baseUrl}}"], "path": ["api","v1","feedback"]}
+          }
+        },
+        {
+          "name": "Respond Feedback",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/feedback/{{feedbackId}}/response", "host": ["{{baseUrl}}"], "path": ["api","v1","feedback","{{feedbackId}}","response"]},
+            "body": {"mode": "raw", "raw": "{\n  \"response\":\"Thanks for the feedback!\"\n}"}
+          }
+        }
+      ]
+    }
+  ]
+}

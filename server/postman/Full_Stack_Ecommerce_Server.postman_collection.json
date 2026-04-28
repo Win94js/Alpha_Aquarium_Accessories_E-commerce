@@ -1,0 +1,644 @@
+﻿{
+    "info":  {
+                 "_postman_id":  "b0b6d6f3-3c4e-4c5f-a5d1-1c2a7efc3d4a",
+                 "name":  "Full Stack Ecommerce - Server API (v1)",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:5030"
+                     },
+                     {
+                         "key":  "email",
+                         "value":  "testuser@example.com"
+                     },
+                     {
+                         "key":  "password",
+                         "value":  "Password123!"
+                     },
+                     {
+                         "key":  "name",
+                         "value":  "Test User"
+                     },
+                     {
+                         "key":  "userId",
+                         "value":  "USER_ID_HERE"
+                     },
+                     {
+                         "key":  "categoryId",
+                         "value":  "CATEGORY_ID_HERE"
+                     },
+                     {
+                         "key":  "productId",
+                         "value":  "PRODUCT_ID_HERE"
+                     },
+                     {
+                         "key":  "cartItemId",
+                         "value":  "CART_ITEM_ID_HERE"
+                     },
+                     {
+                         "key":  "orderId",
+                         "value":  "ORDER_ID_HERE"
+                     },
+                     {
+                         "key":  "feedbackId",
+                         "value":  "FEEDBACK_ID_HERE"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Account",
+                     "item":  [
+                                  {
+                                      "name":  "Signup (public) - /account/signup/admin",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 json._id) pm.collectionVariables.set(\u0027userId\u0027, json._id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"cPassword\": \"{{password}}\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/signup/admin",
+                                                      "description":  "Creates an account. If not logged in, it forces role=4 (normal user)."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Signin (public, sets cookies) - /account/signin",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 json._id) pm.collectionVariables.set(\u0027userId\u0027, json._id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/signin",
+                                                      "description":  "Cookie-based auth: on success Postman stores cookies in its cookie jar automatically."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Refresh (rotates tokens) - /account/refresh",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  "{{baseUrl}}/api/v1/account/refresh",
+                                                      "description":  "Requires refreshToken cookie."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Logout - /account/logout",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/account/logout",
+                                                      "description":  "Clears token and refreshToken cookies."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update My Profile - /account/user/update-profile/",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"{{name}} Updated\",\n  \"phoneNumber\": \"0912345678\",\n  \"address\": {\n    \"line1\": \"No.1\",\n    \"city\": \"Yangon\"\n  }\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/user/update-profile/",
+                                                      "description":  "Requires token + refreshToken cookies."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Get All Users - /account/users",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/account/users",
+                                                      "description":  "Requires admin permissions (VIEW_ALL_USERS)."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Update User By Admin - /account/users/:id",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Updated Name\",\n  \"userRole\": 2\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/users/{{userId}}",
+                                                      "description":  "Requires admin permissions (EDIT_USER) + role level check."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Update User Permissions - /account/updatePermission/:id",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"addPermissions\": [\"CREATE_PRODUCT\"],\n  \"removePermissions\": []\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/updatePermission/{{userId}}",
+                                                      "description":  "Requires admin permissions (UPDATE_PERMISSIONS) + role level check."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Delete Users (soft delete) - /account/delete",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"deleteUserIds\": [\"{{userId}}\"]\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/delete",
+                                                      "description":  "Route uses body.deleteUserIds (not URL param). Requires DELETE_ACCOUNT permission."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Get Deleted Users - /account/deleted-user",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/account/deleted-user",
+                                                      "description":  "Requires VIEW_ALL_USERS permission."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Restore Users - /account/trash-user",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"targetUserIds\": [\"{{userId}}\"]\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/account/trash-user",
+                                                      "description":  "Restores soft-deleted users. Requires DELETE_ACCOUNT permission (per route)."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Category",
+                     "item":  [
+                                  {
+                                      "name":  "Get All Categories (public) - /category/all",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/category/all?page=1\u0026limit=20",
+                                                      "description":  "Supports query: status, search, page, limit, sort."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Category (admin) - /category/create/category",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 json.data \u0026\u0026 (json.data._id || json.data.id)) pm.collectionVariables.set(\u0027categoryId\u0027, json.data._id || json.data.id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"cName\": \"Phones\",\n  \"cImage\": \"\",\n  \"cIcon\": \"\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/category/create/category",
+                                                      "description":  "Requires CREATE_CATEGORY permission."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Category (admin) - /category/update/category/:id",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"cName\": \"Smart Phones\",\n  \"cStatus\": \"active\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/category/update/category/{{categoryId}}",
+                                                      "description":  "Requires EDIT_CATEGORY permission."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Product",
+                     "item":  [
+                                  {
+                                      "name":  "Get Products (public) - /product",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/product?page=1\u0026limit=12",
+                                                      "description":  "Supports query: categoryId, status, search, page, limit, sort."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get Product By Id (public) - /product/:id",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/product/{{productId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Product (admin) - /product",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 json.product \u0026\u0026 json.product._id) pm.collectionVariables.set(\u0027productId\u0027, json.product._id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"pName\": \"iPhone Case\",\n  \"pQuantity\": 10,\n  \"pSalePrice\": 15,\n  \"pCategory\": \"{{categoryId}}\",\n  \"pDescription\": \"\",\n  \"pBrand\": \"\",\n  \"pSpecs\": {},\n  \"pOrgPrice\": 20,\n  \"pDisPrice\": 12,\n  \"pImg\": []\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/product",
+                                                      "description":  "Requires CREATE_PRODUCT permission."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Product (admin) - /product/:id",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"pName\": \"iPhone Case V2\",\n  \"pQuantity\": 20,\n  \"pStatus\": true\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/product/{{productId}}",
+                                                      "description":  "Requires EDIT_PRODUCT permission."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Product (admin) - /product/:id",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "url":  "{{baseUrl}}/api/v1/product/{{productId}}",
+                                                      "description":  "Requires EDIT_PRODUCT permission (per route)."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Cart (auth required)",
+                     "item":  [
+                                  {
+                                      "name":  "Get Cart - /cart",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  const firstItem = json?.cart?.items?.[0];",
+                                                                                    "  if (firstItem \u0026\u0026 firstItem._id) pm.collectionVariables.set(\u0027cartItemId\u0027, firstItem._id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/cart"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add Cart Item - /cart/items",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 2\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/cart/items"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Cart Item - /cart/items/:itemId",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"quantity\": 3\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/cart/items/{{cartItemId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Remove Cart Item - /cart/items/:itemId",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "url":  "{{baseUrl}}/api/v1/cart/items/{{cartItemId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Clear Cart - /cart/clear",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "url":  "{{baseUrl}}/api/v1/cart/clear"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Wishlist (auth required)",
+                     "item":  [
+                                  {
+                                      "name":  "Get Wishlist - /wishlist",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/wishlist"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add Wishlist Item - /wishlist",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"productId\": \"{{productId}}\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/wishlist"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Remove Wishlist Item - /wishlist/:productId",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "url":  "{{baseUrl}}/api/v1/wishlist/{{productId}}"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Orders (auth required)",
+                     "item":  [
+                                  {
+                                      "name":  "Create Order From Cart - /orders",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 (json.orderId || json.id)) pm.collectionVariables.set(\u0027orderId\u0027, json.orderId || json.id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  "{{baseUrl}}/api/v1/orders"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get Orders - /orders",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/orders"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get Order By Id - /orders/:id",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/orders/{{orderId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Update Order Status - /orders/:id/status",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"shipped\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/orders/{{orderId}}/status",
+                                                      "description":  "Requires EDIT_ORDER permission or admin role (userRole \u003c= 1)."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Feedback (auth required)",
+                     "item":  [
+                                  {
+                                      "name":  "Create Feedback - /feedback",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "try {",
+                                                                                    "  const json = pm.response.json();",
+                                                                                    "  if (json \u0026\u0026 json.feedback \u0026\u0026 json.feedback._id) pm.collectionVariables.set(\u0027feedbackId\u0027, json.feedback._id);",
+                                                                                    "} catch (e) {}"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"orderId\": \"{{orderId}}\",\n  \"title\": \"Delivery issue\",\n  \"description\": \"Box was damaged\",\n  \"category\": \"delivery\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/feedback"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get Feedback List - /feedback",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/feedback"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Respond Feedback - /feedback/:id/response",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"response\": \"Sorry about thatâ€”we will replace it.\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/feedback/{{feedbackId}}/response",
+                                                      "description":  "Admin-only: userRole \u003c= 1."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Update Feedback Status - /feedback/:id/status",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"resolved\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/api/v1/feedback/{{feedbackId}}/status",
+                                                      "description":  "Admin-only: status in [pending, reviewed, resolved]."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Reports (admin)",
+                     "item":  [
+                                  {
+                                      "name":  "Admin Summary Reports - /reports/summary",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{baseUrl}}/api/v1/reports/summary",
+                                                      "description":  "Requires VIEW_REPORTS permission."
+                                                  }
+                                  }
+                              ]
+                 }
+             ]
+}

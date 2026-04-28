@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\Win Thu Aung\\Desktop\\NCC_Lvl6\\Project\\Full_Stack_Ecommerce\\server\\logs\\01-04-2026\\httpLog\\.b31a4832ca3c43a8eb5974d9090af015422ea210-audit.json",
+    "files": [
+        {
+            "date": 1774978517244,
+            "name": "C:\\Users\\Win Thu Aung\\Desktop\\NCC_Lvl6\\Project\\Full_Stack_Ecommerce\\server\\logs\\01-04-2026\\httpLog\\http.log-2026-04-01.log",
+            "hash": "c236c346ee9c96a2544679d62ff09f8a9571645f4a62896730b7dbbcb890233f"
+        }
+    ],
+    "hashType": "sha256"
+}

@@ -1,0 +1,6 @@
+2025-12-29 16:12:39 : info : ::1 - - [29/Dec/2025:09:42:39 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 
+2025-12-29 16:15:07 : info : ::1 - - [29/Dec/2025:09:45:07 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 
+2025-12-29 16:16:23 : info : ::1 - - [29/Dec/2025:09:46:23 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 
+2025-12-29 16:19:47 : info : ::1 - - [29/Dec/2025:09:49:47 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 
+2025-12-29 16:20:13 : info : ::1 - - [29/Dec/2025:09:50:13 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 
+2025-12-29 16:21:19 : info : ::1 - - [29/Dec/2025:09:51:19 +0000] "POST /api/v1/account/signup/admin HTTP/1.1" 500 66 "-" "PostmanRuntime/7.51.0" 

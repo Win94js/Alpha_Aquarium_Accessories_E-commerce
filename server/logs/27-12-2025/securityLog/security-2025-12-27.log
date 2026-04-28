@@ -1,0 +1,12 @@
+2025-12-27 10:28:52 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[\n' +
+  "  { update: 'update_permissions' },\n" +
+  "  'delete_account',\n" +
+  "  'create_account'\n" +
+  ']" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:30:42 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[ [ { name: 'read' } ] ]" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:30:50 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[ { name: 'read' } ]" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:37:56 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur permissions is not defined 
+2025-12-27 10:38:39 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[ { '$in': [ 'delete_account', 'create_account' ] } ]" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:39:33 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[ { '$in': [ 'delete_account', 'create_account' ] } ]" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:42:30 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Cast to [string] failed for value "[ { '$in': [ 'delete_account', 'create_account' ] } ]" (type string) at path "permissions.0" because of "CastError" 
+2025-12-27 10:43:16 : error : [Status Code: 500] [UID: 6937c1681fec651b1fe763c9] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Updating the path 'permissions' would create a conflict at 'permissions' 

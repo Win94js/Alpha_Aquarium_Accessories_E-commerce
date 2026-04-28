@@ -1,0 +1,1 @@
+2025-12-19 20:32:27 : info : ::1 - - [19/Dec/2025:14:02:27 +0000] "POST /api/v1/category/create/category HTTP/1.1" 400 74 "-" "PostmanRuntime/7.51.0" 

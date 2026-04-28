@@ -1,0 +1,2 @@
+2026-01-12 14:40:08 : error : [Status Code: 400] [UID: 6953624c4da95a519d5c953e] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Update Field!  >>>{"cName":"Category Update Name Required!"}<<<
+2026-01-12 14:40:16 : error : [Status Code: 400] [UID: 6953624c4da95a519d5c953e] [UA: PostmanRuntime/7.51.0] [UIP: ::1] Error occur Update Field!  >>>{"cName":"Category Update Name Required!"}<<<

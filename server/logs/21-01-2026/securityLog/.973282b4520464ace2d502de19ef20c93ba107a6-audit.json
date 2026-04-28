@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\My_Projects\\Full_Stack_POS\\server\\logs\\21-01-2026\\securityLog\\.973282b4520464ace2d502de19ef20c93ba107a6-audit.json",
+    "files": [
+        {
+            "date": 1768967542046,
+            "name": "C:\\My_Projects\\Full_Stack_POS\\server\\logs\\21-01-2026\\securityLog\\security-2026-01-21.log",
+            "hash": "57347b3505575240616d2a2f557b8fc82d7a10f08656010dc2864ed2604a9e5c"
+        }
+    ],
+    "hashType": "sha256"
+}
